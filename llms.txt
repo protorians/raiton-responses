@@ -1,0 +1,34 @@
+@raiton/responses — typed response dictionaries and 32-bit response codes for Raiton.
+
+Code formula: 0xTGDDDCCC
+- T: 1 info, 2 success, 3 warning, 4 error
+- G: severity 0x0..0xF (none=0x0, low=0x3, moderate=0x7, high=0xB, critical=0xF; unnamed renders 0xN)
+- DDD: domain 0x000..0xFFF (one dictionary per domain per catalog)
+- CCC: local id 0x001..0xFFF (explicit ids reserved first, then lowest free in declaration order)
+Canonical hex: "0x" + 8 uppercase digits.
+
+Core API:
+- defineResponses({name, domain, entries}) -> typed callable dictionary
+- info/success/warning/error({status, message, severity?, id?, metadata?})
+- dict.entry(data?, {message?, metadata?}) -> RaitonResponses(...) envelope with code/type/severity/severityValue/error
+- dict.throw(key, data?) or dict.entry.throw(data?) -> ResponseThrowable preserving metadata
+- parseResponseCode(code), formatResponseCode(parts), normalizeSeverity(severity, type)
+- ResponseCatalog ({register, get, find, list, catalog, validate}), globalResponseCatalog, resetResponseCatalog
+- loadResponseDictionaries(files, workdir?), resolveResponsesConfig(input)
+- ResponsesPlugin, responsesHealth (Artifact Bridge: source/artifacts.ts)
+
+Reserved metadata keys: statusCode, message, data, code, type, severity, severityValue, error, errorStack.
+Reserved entry keys: kind, name, domain, size, entries, has, get, respond, throw, catalog.
+Defaults: info/success none, warning moderate, error high; error flag true only for type error.
+Catalog uniqueness: dictionary name unique, domain unique; same dictionary reference re-registration is idempotent.
+
+CLI: raiton responses / raiton-responses
+- init --name <name> --domain <0xNNN> [--dir <dir>] [--file <file>] [--force] [--interactive] [--json]
+- list [--file <path>...] [--json]
+- validate [--file <path>...] [--json]
+- parse <code> [--json]
+- docs [--file <path>...] [--json]
+Exit codes: 0 success, 1 validation/runtime, 2 usage/refused overwrite. With --json, errors on stderr use ResponseError.toJSON().
+
+Errors: stable RESPONSES_* codes; see docs/errors.md.
+Docs: README.md (English), README.fr.md (French), docs/format.md, docs/usage.md, docs/cli.md, docs/errors.md and .fr.md mirrors.

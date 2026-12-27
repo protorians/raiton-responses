@@ -7,8 +7,10 @@ const root = path.join(import.meta.dir, "..")
 describe("bootstrap", () => {
   it("déclare l'identité, les points d'entrée Raiton et les exports publics", () => {
     expect(pkg.PACKAGE_NAME).toBe("@raiton/responses")
+    expect(pkg.PACKAGE_VERSION).toBe("0.1.0-beta.1")
     const manifest = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"))
     expect(manifest.name).toBe("@raiton/responses")
+    expect(manifest.version).toBe("0.1.0-beta.1")
     expect(manifest.raiton).toEqual({cli: "./main.console.ts", artifacts: "./source/artifacts.ts"})
     expect(manifest.bin["raiton-responses"]).toBe("source/bin/index.ts")
     expect(manifest.exports["./plugin"]).toBe("./source/plugin.ts")

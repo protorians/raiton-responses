@@ -54,6 +54,6 @@ describe("public surface", () => {
     for (const file of ["AGENTS.md", "CHANGELOG.md", "llms.txt"]) {
       expect(fs.existsSync(path.join(root, file)), file).toBe(true)
     }
-    expect(fs.readFileSync(path.join(root, "CHANGELOG.md"), "utf8")).toContain("0.1.0-beta.1")
+    expect(fs.readFileSync(path.join(root, "CHANGELOG.md"), "utf8")).toContain("0.1.0-beta.2")
   })
 })

@@ -6,7 +6,7 @@ import {RESPONSES_ERRORS, ResponseError} from "./errors.ts"
 import type {ResponseDictionary} from "./types.ts"
 
 export const PACKAGE_NAME = "@raiton/responses"
-export const PACKAGE_VERSION = "0.1.0-beta.1"
+export const PACKAGE_VERSION = "0.1.0-beta.2"
 
 export interface ResponsesModuleConfigInput {
   dictionaries?: ResponseDictionary[]

@@ -69,7 +69,7 @@ describe("responses CLI", () => {
     expect(help.stdout).toContain("list")
     const version = await cli.run(["--version"])
     expect(version.exitCode).toBe(0)
-    expect(version.stdout.trim()).toBe("0.1.0-beta.1")
+    expect(version.stdout.trim()).toBe("0.1.0-beta.2")
     const initHelp = await cli.run(["init", "--help"])
     expect(initHelp.exitCode).toBe(0)
     expect(initHelp.stdout).toContain("--domain")

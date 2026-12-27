@@ -1,3 +1,6 @@
 export * from "./config.ts"
 export * from "./errors.ts"
 export * from "./codec.ts"
+export * from "./types.ts"
+export * from "./throwable.ts"
+export * from "./dictionary.ts"

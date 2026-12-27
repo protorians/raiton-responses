@@ -1,0 +1,68 @@
+{
+  "name": "@raiton/responses",
+  "version": "0.1.0",
+  "description": "Typed response dictionaries and 32-bit response codes for the Raiton framework.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/protorians/raiton-responses.git"
+  },
+  "homepage": "https://github.com/protorians/raiton-responses#readme",
+  "bugs": {
+    "url": "https://github.com/protorians/raiton-responses/issues"
+  },
+  "type": "module",
+  "main": "./source/index.ts",
+  "types": "./source/index.ts",
+  "bin": {
+    "raiton-responses": "source/bin/index.ts"
+  },
+  "exports": {
+    ".": "./source/index.ts",
+    "./core": "./source/index.ts",
+    "./codec": "./source/codec.ts",
+    "./dictionary": "./source/dictionary.ts",
+    "./errors": "./source/errors.ts",
+    "./types": "./source/types.ts",
+    "./catalog": "./source/catalog.ts",
+    "./plugin": "./source/plugin.ts",
+    "./artifacts": "./source/artifacts.ts",
+    "./cli": "./source/bin/index.ts",
+    "./commands/*": "./source/commands/*.ts",
+    "./commands/definitions": "./source/commands/definitions.ts"
+  },
+  "raiton": {
+    "cli": "./main.console.ts",
+    "artifacts": "./source/artifacts.ts"
+  },
+  "files": [
+    "source",
+    "main.console.ts",
+    "README.md",
+    "README.fr.md",
+    "docs",
+    "CHANGELOG.md",
+    "llms.txt",
+    "AGENTS.md"
+  ],
+  "scripts": {
+    "test": "bun test tests",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "commander": "^14.0.2",
+    "inquirer": "^14.3.1",
+    "reflect-metadata": "^0.2.2"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.2",
+    "raiton": "^6.23.2-beta.51",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "bun": ">=1.4.0"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "raiton": "^6.23.2-beta.51"
+  }
+}

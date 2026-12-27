@@ -1,7 +1,7 @@
 import "reflect-metadata"
 import {Plugin} from "raiton/framework"
 import {RaitonConfig, type PluginScope} from "raiton/core"
-import {globalResponseCatalog, type ResponseCatalog} from "./catalog.ts"
+import {globalResponseCatalog, ResponseCatalog} from "./catalog.ts"
 import {PACKAGE_NAME, PACKAGE_VERSION, resolveResponsesConfig} from "./config.ts"
 import {isResponseError} from "./errors.ts"
 
@@ -30,16 +30,17 @@ const mountedScopes = new WeakSet<object>()
 @Plugin({name: "raiton-responses"})
 export class ResponsesPlugin {
   async setup(scope: PluginScope): Promise<void> {
-    if (scope && typeof scope === "object") {
-      if (mountedScopes.has(scope)) return
-      mountedScopes.add(scope)
-    }
+    if (scope && typeof scope === "object" && mountedScopes.has(scope)) return
     const project = RaitonConfig.toObject() as Record<string, any>
     const input = (project.responses ?? {}) as Record<string, any>
     const config = resolveResponsesConfig(input)
-    for (const dictionary of config.dictionaries) {
-      globalResponseCatalog.register(dictionary)
-    }
+    // Validate the complete batch against the current catalog before mutating
+    // global state, so a failed setup leaves no partial registration behind.
+    const staged = new ResponseCatalog()
+    for (const existing of globalResponseCatalog.dictionaries()) staged.register(existing)
+    for (const dictionary of config.dictionaries) staged.register(dictionary)
+    for (const dictionary of config.dictionaries) globalResponseCatalog.register(dictionary)
+    if (scope && typeof scope === "object") mountedScopes.add(scope)
   }
 }
 

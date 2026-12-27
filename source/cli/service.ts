@@ -213,6 +213,8 @@ export class ResponsesCliService {
     const wantsJson = argv.includes("--json")
     let result: unknown
     let lastCommand = ""
+    let capturedOut = ""
+    let capturedErr = ""
     const program = new Command()
     program
       .name("raiton-responses")
@@ -220,8 +222,8 @@ export class ResponsesCliService {
       .version(PACKAGE_VERSION)
       .exitOverride()
       .configureOutput({
-        writeOut: () => {},
-        writeErr: () => {},
+        writeOut: (value: string) => { capturedOut += value },
+        writeErr: (value: string) => { capturedErr += value },
       })
     const {createResponsesCliProgram} = await import("../commands/definitions.ts")
     createResponsesCliProgram(program, {
@@ -236,7 +238,7 @@ export class ResponsesCliService {
     } catch (error) {
       if (error instanceof CommanderError) {
         if (["commander.helpDisplayed", "commander.version", "commander.help"].includes(error.code)) {
-          return {exitCode: 0, stdout: ""}
+          return {exitCode: 0, stdout: capturedOut || capturedErr}
         }
         const payload = {
           error: true,
@@ -264,7 +266,10 @@ export class ResponsesCliService {
         stderr: formatError(payload, message, wantsJson),
       }
     }
-    if (result === undefined) return {exitCode: 0, stdout: ""}
+    if (result === undefined) {
+      if (!lastCommand) return {exitCode: 0, stdout: capturedOut || program.helpInformation()}
+      return {exitCode: 0, stdout: capturedOut}
+    }
     let stdout: string
     if (wantsJson) {
       stdout = JSON.stringify(result) + "\n"

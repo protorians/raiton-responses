@@ -29,4 +29,15 @@ describe("ResponsesPlugin", () => {
     ;(RaitonConfig.current as any).set("responses", {dictionaries: [collision]})
     await expect(new ResponsesPlugin().setup(new PluginScope())).rejects.toMatchObject({code: "RESPONSES_DOMAIN_COLLISION"})
   })
+
+  it("ne marque pas le scope et n'enregistre rien si setup échoue, puis permet un retry", async () => {
+    const scope = new PluginScope()
+    ;(RaitonConfig.current as any).set("responses", {dictionaries: [first, collision]})
+    await expect(new ResponsesPlugin().setup(scope)).rejects.toMatchObject({code: "RESPONSES_DOMAIN_COLLISION"})
+    expect(globalResponseCatalog.has("first")).toBe(false)
+    expect(globalResponseCatalog.has("other")).toBe(false)
+    ;(RaitonConfig.current as any).set("responses", {dictionaries: [first]})
+    await new ResponsesPlugin().setup(scope)
+    expect(globalResponseCatalog.has("first")).toBe(true)
+  })
 })
